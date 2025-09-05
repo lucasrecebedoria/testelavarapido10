@@ -1,0 +1,53 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(180deg, #000, #333);
+  color: #fff;
+}
+header, footer {
+  background: #111;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.logo { width: 200px; margin-bottom: 20px; }
+.logo-small { width: 120px; }
+.btn, .btn-secondary {
+  background: #444;
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  margin: 5px;
+  cursor: pointer;
+  border-radius: 6px;
+}
+.btn:hover, .btn-secondary:hover {
+  background: #666;
+}
+.login-container {
+  max-width: 400px;
+  margin: 50px auto;
+  background: #111;
+  padding: 20px;
+  border-radius: 12px;
+  text-align: center;
+}
+input, select {
+  width: 100%;
+  padding: 10px;
+  margin: 5px 0;
+  border: none;
+  border-radius: 6px;
+}
+.scrollable {
+  max-height: 200px;
+  overflow-y: auto;
+  background: #222;
+  padding: 10px;
+  border-radius: 6px;
+}
+table { width: 100%; border-collapse: collapse; }
+table, th, td { border: 1px solid #555; }
+th, td { padding: 8px; text-align: center; }
+footer { justify-content: center; font-size: 0.9em; }
