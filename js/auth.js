@@ -1,30 +1,23 @@
-document.getElementById('toRegister')?.addEventListener('click', ()=>{
-  window.location.href='register.html';
-});
-document.getElementById('toLogin')?.addEventListener('click', ()=>{
-  window.location.href='index.html';
-});
-
-document.getElementById('loginForm')?.addEventListener('submit', async (e)=>{
-  e.preventDefault();
-  const matricula=document.getElementById('matricula').value;
-  const senha=document.getElementById('senha').value;
-  const email = matricula+'@movebuss.local';
-  try{
-    await auth.signInWithEmailAndPassword(email, senha);
-    window.location.href='dashboard.html';
-  } catch(err){ alert(err.message); }
-});
-
-document.getElementById('registerForm')?.addEventListener('submit', async (e)=>{
-  e.preventDefault();
+function login(){
   const matricula=document.getElementById('matricula').value;
   const senha=document.getElementById('senha').value;
   const email=matricula+'@movebuss.local';
-  try{
-    await auth.createUserWithEmailAndPassword(email, senha);
-    await db.collection('usuarios').doc(matricula).set({email:email, createdAt:new Date()});
-    alert('Registrado com sucesso!');
-    window.location.href='index.html';
-  } catch(err){ alert(err.message); }
-});
+  auth.signInWithEmailAndPassword(email, senha).then(()=>{
+    window.location='dashboard.html';
+  }).catch(alert);
+}
+function register(){
+  const matricula=document.getElementById('matricula').value;
+  const senha=document.getElementById('senha').value;
+  const email=matricula+'@movebuss.local';
+  auth.createUserWithEmailAndPassword(email, senha).then(()=>{
+    db.collection('usuarios').doc(matricula).set({matricula:matricula});
+    alert('Usuário registrado');
+    window.location='index.html';
+  }).catch(alert);
+}
+function logout(){auth.signOut().then(()=>window.location='index.html');}
+function alterarSenha(){
+  const nova=prompt('Nova senha:');
+  if(nova) auth.currentUser.updatePassword(nova).then(()=>alert('Senha alterada'));
+}

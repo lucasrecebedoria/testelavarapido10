@@ -1,24 +1,28 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Produtividade</title>
-  <link rel="stylesheet" href="css/style.css" />
-  <link rel="icon" href="assets/favicon.ico" type="image/x-icon">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Produtividade - MoveBuss</title>
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <header>
-    <button onclick="window.location.href='dashboard.html'" class="btn">Voltar</button>
+    <button onclick="window.location.href='dashboard.html'">Voltar</button>
   </header>
   <main>
-    <h1>Produtividade</h1>
-    <select id="filtroPeriodo">
+    <h2>Produtividade</h2>
+    <select id="filtro-prod">
       <option value="dia">Dia</option>
       <option value="semana">Semana</option>
       <option value="mes">Mês</option>
     </select>
-    <div id="graficoProdutividade"></div>
+    <button onclick="mostrarGraficoProd()">Mostrar</button>
+    <div id="grafico-prod"></div>
   </main>
+  <footer>Developed by Lucas L Custodio, V1</footer>
+  <script src="https://www.gstatic.com/charts/loader.js"></script>
+  <script src="js/firebase.js"></script>
+  <script src="js/productivity.js"></script>
 </body>
 </html>

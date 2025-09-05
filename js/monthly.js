@@ -1,3 +1,2 @@
-auth.onAuthStateChanged(user=>{
-  if(!user) window.location.href='index.html';
-});
+function exportarPDF(tipo){alert('Exportar PDF '+tipo);}
+function mostrarGraficoMensal(){alert('Mostrar gráfico mensal');}

@@ -1,3 +1,4 @@
+// Firebase config
 const firebaseConfig = {
   apiKey: "AIzaSyCr2nwoy1oucmXdHPh-YQuogeobych-XfI",
   authDomain: "lavarapido-da25d.firebaseapp.com",

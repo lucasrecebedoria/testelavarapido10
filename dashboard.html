@@ -1,76 +1,58 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dashboard</title>
-  <link rel="stylesheet" href="css/style.css" />
-  <link rel="icon" href="assets/favicon.ico" type="image/x-icon">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - MoveBuss</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="assets/favicon.ico">
 </head>
 <body>
   <header>
-    <img src="assets/logo.png" class="logo-small" alt="Logo" />
-    <div class="header-buttons">
-      <button id="monthlyReportBtn" class="btn">Relatório Mensal</button>
-      <button id="productivityBtn" class="btn">Produtividade</button>
-      <button id="changePasswordBtn" class="btn">Alterar Senha</button>
-      <button id="logoutBtn" class="btn">Logout</button>
-    </div>
+    <img src="assets/logo.png" class="logo-small">
+    <nav>
+      <button onclick="logout()">Logout</button>
+      <button onclick="alterarSenha()">Alterar Senha</button>
+      <button onclick="window.location.href='monthly.html'">Relatório Mensal</button>
+      <button onclick="window.location.href='productivity.html'">Produtividade</button>
+    </nav>
   </header>
   <main>
-    <section class="form-section">
+    <section id="lavagem-form">
       <h2>Registrar Lavagem</h2>
-      <form id="lavagemForm">
+      <div>
         <label>Prefixo:</label>
-        <div class="prefixo-field">
-          <span>55</span><input type="number" id="prefixo" required />
-        </div>
+        <input type="text" id="prefixo" value="55">
+      </div>
+      <div>
         <label>Tipo:</label>
-        <select id="tipo" required>
-          <option value="simples">Lavagem Simples</option>
-          <option value="higienizacao">Higienização</option>
-          <option value="excecao">Exceções</option>
+        <select id="tipo">
+          <option value="Simples">Lavagem Simples</option>
+          <option value="Higienizacao">Higienização</option>
+          <option value="Excecoes">Exceções</option>
         </select>
+      </div>
+      <div>
         <label>Data:</label>
-        <input type="date" id="data" required />
-        <button type="submit" class="btn">Salvar</button>
-      </form>
+        <input type="date" id="data">
+      </div>
+      <button onclick="salvarLavagem()">Salvar</button>
     </section>
 
-    <section class="painel-section">
-      <h2>Prefixos com menos de 2 lavagens</h2>
-      <button id="togglePainel" class="btn-secondary">Expandir/Minimizar</button>
-      <input type="text" id="filtroPainel" placeholder="Buscar prefixo..." />
-      <div id="painelPrefixos" class="scrollable"></div>
+    <section id="painel">
+      <h3>Prefixos com menos de 2 lavagens</h3>
+      <div class="painel-scroll" id="painel-list"></div>
     </section>
 
-    <section class="relatorio-section">
-      <h2>Relatório Semanal</h2>
-      <input type="text" id="filtroPrefixo" placeholder="Filtrar prefixo..." />
-      <input type="number" id="filtroQtd" placeholder="Qtd mínima lavagens" />
-      <button id="exportPdfSemanal" class="btn">Salvar PDF</button>
-      <table id="tabelaSemanal">
-        <thead>
-          <tr><th>Prefixo</th><th>Tipo</th><th>Data</th><th>Hora</th><th>Ações</th></tr>
-        </thead>
-        <tbody></tbody>
-      </table>
-    </section>
-
-    <section class="resumo-mensal">
-      <h2>Total no Mês</h2>
-      <div id="totaisMes"></div>
-      <button id="graficoMesBtn" class="btn">Gráfico</button>
-      <button id="pptMesBtn" class="btn">Exportar PPT</button>
-      <button id="compararSemanasBtn" class="btn">Comparar Semanas</button>
+    <section id="relatorio-semanal">
+      <h3>Relatório Semanal</h3>
+      <button onclick="exportarPDF('semanal')">Exportar PDF</button>
+      <div id="tabela-semanal"></div>
     </section>
   </main>
-  <footer>
-    Developed by Lucas L Custodio, V1
-  </footer>
-  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+  <footer>Developed by Lucas L Custodio, V1</footer>
+
+  <script src="https://www.gstatic.com/charts/loader.js"></script>
   <script src="js/firebase.js"></script>
   <script src="js/dashboard.js"></script>
 </body>
